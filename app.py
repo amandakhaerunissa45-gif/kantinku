@@ -1,5 +1,5 @@
 from __future__ import annotations
-import os, re, json, sqlite3, hashlib, secrets, hmac, shutil
+import os, re, json, sqlite3, hashlib, secrets, hmac, shutil, base64, html
 from pathlib import Path
 from datetime import datetime
 import streamlit as st
@@ -205,7 +205,7 @@ header[data-testid="stHeader"]{height:3.2rem;background:rgba(248,241,231,.97);z-
 [data-testid="stVerticalBlock"]{gap:1rem}
 [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li{color:var(--ink)}
 .topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
-.brand{font-family:'Playfair Display',serif;font-size:29px;font-weight:800;color:var(--brown);line-height:1}.brand span{color:var(--caramel)}
+.brand{font-family:'Playfair Display',serif;font-size:29px;font-weight:800;color:var(--brown);line-height:1;margin-top:5px}.brand span{color:var(--caramel)}
 .hero{background:linear-gradient(125deg,#ead6c3 0%,#f4e7d8 52%,#f8eee2 100%);border-radius:26px;padding:clamp(28px,4vw,48px);margin:12px 0 26px;border:1px solid #dfc7b2;min-height:270px;display:flex;flex-direction:column;justify-content:center}
 .eyebrow{color:#805238;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,4.5vw,58px);line-height:1.08;color:#4b3022;margin:10px 0 14px}
@@ -251,6 +251,60 @@ label,[data-testid="stWidgetLabel"] p{color:#543a2a!important;font-weight:600}
 }
 hr{border-color:var(--line)!important}
 [data-testid="stAlert"]{border-radius:12px}
+/* Kontras tombol dan tipografi: semua label tetap terbaca di atas warna cokelat. */
+div[data-testid="stButton"]>button, div[data-testid="stFormSubmitButton"]>button{color:#fffaf3!important;font-weight:750!important;letter-spacing:.1px!important;text-shadow:none!important}
+div[data-testid="stButton"]>button p, div[data-testid="stFormSubmitButton"]>button p{color:#fffaf3!important}
+div[data-testid="stButton"]>button:focus-visible, div[data-testid="stFormSubmitButton"]>button:focus-visible{outline:3px solid #e9a15f!important;outline-offset:2px!important}
+[data-testid="stMarkdownContainer"] h1,[data-testid="stMarkdownContainer"] h2,[data-testid="stMarkdownContainer"] h3,[data-testid="stMarkdownContainer"] h4{color:#4b3022!important;letter-spacing:-.25px}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p{color:#665143!important}
+[data-testid="stAlert"] p{color:#39291f!important}
+.menu-card,.info-card,.promo{line-height:1.65}
+/* Asisten robot KantinKu: tombol lebih besar, menonjol, tetap selaras dengan tema. */
+div[data-testid="stPopover"]{position:fixed!important;right:26px!important;bottom:24px!important;z-index:999999!important;width:auto!important}
+div[data-testid="stPopover"]>button{border-radius:999px!important;min-height:78px!important;min-width:246px!important;padding:0 27px!important;box-shadow:0 14px 38px rgba(55,35,22,.34)!important;background:linear-gradient(135deg,#8b6047,#4f3023)!important;color:#fffaf3!important;border:2px solid #fffaf3!important;font-size:17px!important;font-weight:800!important;transition:transform .18s ease,box-shadow .18s ease!important}
+div[data-testid="stPopover"]>button:hover{transform:translateY(-3px)!important;box-shadow:0 18px 42px rgba(55,35,22,.40)!important}
+div[data-testid="stPopover"]>button p{color:#fffaf3!important;font-size:17px!important;font-weight:800!important}
+/* V5: tombol Kanti dibuat benar-benar besar dan mudah terlihat di desktop maupun ponsel. */
+div[data-testid="stPopover"] button{
+    width:292px!important;min-width:292px!important;max-width:calc(100vw - 28px)!important;
+    min-height:88px!important;padding:10px 22px!important;border-radius:24px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+    background:linear-gradient(135deg,#9a6a4c 0%,#593727 100%)!important;
+    border:2px solid #fff2e5!important;box-shadow:0 15px 40px rgba(55,35,22,.38)!important;
+}
+div[data-testid="stPopover"] button:before{content:"🤖";font-size:35px!important;line-height:1!important}
+div[data-testid="stPopover"] button p,
+div[data-testid="stPopover"] button span{
+    color:#fffaf3!important;font-size:16px!important;font-weight:850!important;letter-spacing:.25px!important
+}
+div[data-testid="stPopover"] button:hover{transform:translateY(-3px)!important;filter:brightness(1.06)!important}
+div[data-testid="stPopoverBody"]{width:min(480px,calc(100vw - 28px))!important;max-height:80vh!important;overflow-y:auto!important;border:1px solid #dfc7b2!important;border-radius:24px!important;box-shadow:0 22px 58px rgba(55,35,22,.30)!important;background:#fffaf3!important}
+div[data-testid="stPopoverBody"] [data-testid="stMarkdownContainer"] p{font-size:15px!important;line-height:1.7!important;color:#39291f!important}
+.kk-bot-head{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#5b3928,#80563d);padding:18px;border-radius:18px;margin-bottom:12px;color:#fffaf3}
+.kk-bot-avatar{width:66px;height:66px;min-width:66px;border-radius:21px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff4e6,#e7c5a5);font-size:39px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 7px 18px rgba(30,15,8,.20);position:relative}
+.kk-bot-avatar:after{content:'';position:absolute;width:13px;height:13px;right:1px;bottom:1px;border-radius:50%;background:#8fbd79;border:3px solid #fff4e6}
+.kk-bot-title{font-family:'Playfair Display',serif;font-size:23px;line-height:1.15;font-weight:800;color:#fffaf3}
+.kk-bot-sub{font-size:12px;line-height:1.5;color:#f7e8d9;margin-top:5px}
+div[data-testid="stChatMessage"]{background:#f7eee4!important;border:1px solid #ead9c8!important;border-radius:15px!important;padding:10px 12px!important}
+div[data-testid="stChatMessage"] p{font-size:14px!important;line-height:1.6!important;color:#39291f!important}
+/* Beri bagian bawah beranda struktur visual, bukan ruang kosong. */
+.kk-benefit{height:100%;min-height:150px;padding:22px 20px;border-radius:18px;background:#fffaf3;border:1px solid #e8d9ca;box-shadow:0 8px 24px rgba(74,48,31,.06)}
+.kk-benefit .icon{font-size:27px;margin-bottom:8px}
+.kk-benefit h3{font-family:'Playfair Display',serif;color:#4b3022;font-size:20px;margin:4px 0 7px}
+.kk-benefit p{color:#665143;font-size:13px;line-height:1.65;margin:0}
+.kk-bottom-cta{background:linear-gradient(115deg,#4f3023,#80563d);border-radius:22px;padding:26px 30px;color:#fffaf3;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:24px 0 10px}
+.kk-bottom-cta h2{font-family:'Playfair Display',serif;color:#fffaf3;font-size:clamp(23px,3vw,30px);margin:0 0 6px}
+.kk-bottom-cta p{color:#f4e5d7;margin:0;font-size:14px}
+/* Kontras judul pada panel gelap: selector spesifik agar tidak ditimpa aturan heading global. */
+div[data-testid="stMarkdownContainer"] .promo h2,
+div[data-testid="stMarkdownContainer"] .kk-bottom-cta h2{
+    color:#fffaf3!important;
+    text-shadow:0 1px 2px rgba(35,20,12,.18)!important;
+}
+div[data-testid="stMarkdownContainer"] .promo p,
+div[data-testid="stMarkdownContainer"] .kk-bottom-cta p{
+    color:#fff1e3!important;
+}
 footer{visibility:hidden}
 @media(max-width:800px){
  [data-testid="stMainBlockContainer"],.main .block-container{width:100%!important;max-width:100%!important;padding:1rem .75rem 2.5rem!important}
@@ -259,14 +313,25 @@ footer{visibility:hidden}
  .hero{padding:22px 20px!important;min-height:unset!important;margin:8px 0 16px!important;border-radius:19px!important}
  .hero h1{font-size:clamp(30px,8vw,38px)!important;line-height:1.12!important}
  .hero p{font-size:14px!important}
- .brand{font-size:23px!important}
+ .brand{font-size:24px!important;margin-top:5px!important}
  .section-title{font-size:25px!important}
  .promo{padding:20px!important}
  .promo h2{font-size:25px!important}
  [data-testid="stTabs"] [role="tablist"]{gap:4px;overflow-x:auto;flex-wrap:nowrap}
  [data-testid="stTabs"] button{white-space:nowrap;font-size:12px!important;padding:8px 10px!important}
  [data-testid="stImage"] img{max-width:100%!important;height:auto!important}
- div.stButton>button,div[data-testid="stFormSubmitButton"] button{width:100%;min-height:44px}
+ div.stButton>button,div[data-testid="stFormSubmitButton"] button{width:100%;min-height:46px}
+ div[data-testid="stPopover"]{right:12px!important;bottom:12px!important}
+ div[data-testid="stPopover"]>button{min-width:210px!important;min-height:68px!important;padding:0 18px!important;font-size:15px!important}
+ div[data-testid="stPopover"]>button p{font-size:15px!important}
+ div[data-testid="stPopover"] button{width:248px!important;min-width:248px!important;min-height:76px!important;padding:8px 14px!important;border-radius:21px!important}
+ div[data-testid="stPopover"] button:before{font-size:30px!important}
+ div[data-testid="stPopover"] button p,div[data-testid="stPopover"] button span{font-size:14px!important}
+ div[data-testid="stPopoverBody"]{width:calc(100vw - 24px)!important;max-height:76vh!important}
+ .kk-bot-avatar{width:58px;height:58px;min-width:58px;font-size:34px}
+ .kk-bot-title{font-size:21px}
+ .kk-bottom-cta{display:block;padding:22px!important}
+ .kk-benefit{min-height:unset}
 }
 @media(min-width:801px) and (max-width:1100px){[data-testid="stMainBlockContainer"],.main .block-container{padding-left:1.2rem!important;padding-right:1.2rem!important}}
 
@@ -333,7 +398,7 @@ def navbar():
         c1,c2=st.columns([2,5])
         with c1:
             logo=setting('logo_path')
-            if logo and image_for(logo): st.image(image_for(logo),width=48)
+            if logo and image_for(logo): st.image(image_for(logo),width=72)
             st.markdown(f'<div class="brand">{setting("brand_name","KantinKu")}<span>.</span></div><div class="small-muted">ADMINISTRATOR</div>',unsafe_allow_html=True)
         with c2:
             a,b,c=st.columns([3,1.5,1])
@@ -349,7 +414,7 @@ def navbar():
     c1,c2=st.columns([2.2,5])
     with c1:
         logo=setting('logo_path')
-        if logo and image_for(logo): st.image(image_for(logo),width=54)
+        if logo and image_for(logo): st.image(image_for(logo),width=80)
         st.markdown(f'<div class="brand">{setting("brand_name","KantinKu")}<span>.</span></div><div class="small-muted">PESAN MUDAH • TANPA ANTRE</div>',unsafe_allow_html=True)
     with c2:
         nav=['Beranda','Menu','Cara Pesan','Pesanan','Tentang']
@@ -369,10 +434,10 @@ def navbar():
 def get_menu(available_only=True):
     with db() as con:
         sql='SELECT * FROM menu'
-        if available_only: sql+=" WHERE is_available=1 AND stock>0 AND COALESCE(NULLIF(image_path,''),NULLIF(image,''))<>'' "
+        if available_only: sql+=" WHERE is_available=1 AND stock>0 "
         sql+=' ORDER BY id DESC'
         rows=con.execute(sql).fetchall()
-        return [r for r in rows if image_for(r['image_path'] or r['image'])]
+        return rows
 
 def add_cart(item_id):
     with db() as con:
@@ -399,192 +464,242 @@ def menu_grid(limit=None):
         with cols[i%3]:
             with st.container(border=True):
                 img=item['image_path'] or item['image']
-                show_menu_image(img)
+                if not show_menu_image(img): st.markdown("<div style='height:170px;border-radius:12px;background:#f2e6d9;display:flex;align-items:center;justify-content:center;font-size:48px'>🍽️</div>",unsafe_allow_html=True)
                 st.markdown(f"<h4>{item['name']}</h4><p>{item['description'] or 'Menu favorit kantin sekolah.'}</p><span class='pill'>{item['category']}</span><br><br><span class='price'>{rupiah(item['price'])}</span> <span class='small-muted'>• Stok {item['stock']}</span>",unsafe_allow_html=True)
                 if st.button('＋ Tambah ke keranjang',key=f'add_{item["id"]}',use_container_width=True):
                     add_cart(item['id']); st.toast(f"{item['name']} ditambahkan!")
 
 def cart_panel():
-    st.subheader('🛒 Keranjang Pesanan')
-    cart=st.session_state.cart
+    st.markdown("<div class='section-title'>Keranjang Belanja</div><div class='section-sub'>Periksa pesananmu sebelum checkout.</div>", unsafe_allow_html=True)
+    cart = st.session_state.cart
     if not cart:
-        st.info('Keranjangmu masih kosong. Pilih menu untuk mulai memesan.')
+        st.info('Keranjangmu masih kosong. Yuk pilih menu favoritmu!')
         return
-    total=0
-    rows=[]
+    rows, stale = [], []
     with db() as con:
-        for mid,qty in list(cart.items()):
-            item=con.execute('SELECT * FROM menu WHERE id=?',(mid,)).fetchone()
-            if not item or not item['is_available']:
-                continue
-            subtotal=item['price']*qty
-            total+=subtotal
-            rows.append((item,qty,subtotal))
-    for item,qty,subtotal in rows:
-        a,b,c=st.columns([4,1,2])
-        a.write(f"**{item['name']}**  \\n{rupiah(item['price'])}")
-        b.write(f'× {qty}')
-        c.write(rupiah(subtotal))
-    st.markdown('---')
-    st.markdown(f'### Total: {rupiah(total)}')
-    if st.button('Kosongkan keranjang',key='clear_cart'):
-        st.session_state.cart={}
-        st.rerun()
-    user=st.session_state.user
+        for mid, qty in list(cart.items()):
+            item = con.execute('SELECT * FROM menu WHERE id=?', (mid,)).fetchone()
+            if not item or not item['is_available'] or int(item['stock']) <= 0:
+                stale.append(mid); continue
+            qty = min(int(qty), int(item['stock']))
+            if qty <= 0: stale.append(mid); continue
+            if qty != int(cart[mid]): cart[mid] = qty
+            rows.append((item, qty, int(item['price']) * qty))
+    for mid in stale: cart.pop(mid, None)
+    st.session_state.cart = cart
+    if not rows:
+        st.warning('Produk di keranjang sudah tidak tersedia. Silakan pilih produk lain.')
+        return
+    total = 0
+    for item, qty, subtotal in rows:
+        total += subtotal
+        with st.container(border=True):
+            c1, c2, c3 = st.columns([3.5, 1.8, 1.5])
+            with c1:
+                st.markdown(f"**{item['name']}**  ")
+                st.caption(f"{rupiah(item['price'])} · Stok tersedia {item['stock']}")
+            with c2:
+                q1, q2, q3 = st.columns([1,1,1])
+                with q1:
+                    if st.button('−', key=f'cart_minus_{item["id"]}', disabled=qty <= 1):
+                        cart[item['id']] = qty - 1; st.rerun()
+                with q2: st.markdown(f"<div style='text-align:center;padding-top:7px;font-weight:800'>{qty}</div>", unsafe_allow_html=True)
+                with q3:
+                    if st.button('＋', key=f'cart_plus_{item["id"]}', disabled=qty >= int(item['stock'])):
+                        cart[item['id']] = qty + 1; st.rerun()
+            with c3:
+                st.markdown(f"<div style='text-align:right;font-weight:800;color:#895638;padding-top:7px'>{rupiah(subtotal)}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='cart-total'><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div>", unsafe_allow_html=True)
+    if st.button('Kosongkan keranjang', key='clear_cart'):
+        st.session_state.cart = {}; st.rerun()
+    user = st.session_state.user
     if not user:
         st.warning('Masuk atau daftar akun sebelum checkout.')
         if st.button('Masuk sekarang'):
-            st.session_state.page='Login'
-            st.rerun()
+            st.session_state.page = 'Login'; st.rerun()
         return
-
-    st.markdown('#### Metode pembayaran')
-    pay=st.radio('Pilih cara pembayaran',
-        ['Cash — bayar saat mengambil pesanan','Online — QRIS / transfer'],
-        key='checkout_payment')
-    proof=None
+    st.markdown('#### Pembayaran')
+    pay = st.radio('Pilih metode pembayaran', ['Cash — bayar saat mengambil pesanan', 'Online — QRIS / transfer'], key='checkout_payment')
+    proof = None
     if pay.startswith('Online'):
-        st.info(setting('payment_instructions',
-            'Transfer ke rekening/QRIS kantin. Unggah bukti pembayaran.'))
-        proof=st.file_uploader('Unggah bukti pembayaran',type=['jpg','jpeg','png','webp','pdf'],key='payment_proof_upload')
+        st.info(setting('payment_instructions', 'Transfer ke rekening/QRIS kantin. Unggah bukti pembayaran.'))
+        proof = st.file_uploader('Bukti pembayaran', type=['jpg','jpeg','png','webp','pdf'], key='payment_proof_upload')
     with st.form('checkout_form'):
-        note=st.text_input('Catatan pesanan (opsional)')
-        submit=st.form_submit_button('Konfirmasi Pesanan',use_container_width=True)
+        note = st.text_input('Catatan pesanan (opsional)')
+        submit = st.form_submit_button('Buat Pesanan Sekarang', use_container_width=True, type='primary')
     if submit:
-        if not rows:
-            st.error('Keranjang kosong atau menu tidak tersedia.')
-        elif pay.startswith('Online') and proof is None:
-            st.error('Untuk pembayaran online, unggah bukti pembayaran terlebih dahulu.')
-        else:
-            proof_path=''
-            if proof is not None:
-                if proof.name.lower().endswith('.pdf'):
-                    proof_dir=APP_DIR/'uploads'/'payments'
-                    proof_dir.mkdir(parents=True,exist_ok=True)
-                    fname='payment_'+secrets.token_hex(5)+'.pdf'
-                    (proof_dir/fname).write_bytes(proof.getbuffer())
-                    proof_path=str((proof_dir/fname).relative_to(APP_DIR))
-                else:
-                    proof_path=save_upload(proof,APP_DIR/'uploads'/'payments','payment')
+        if pay.startswith('Online') and proof is None:
+            st.error('Unggah bukti pembayaran untuk melanjutkan pembayaran online.')
+            return
+        proof_path = ''
+        if proof is not None:
+            proof_dir = APP_DIR / 'uploads' / 'payments'; proof_dir.mkdir(parents=True, exist_ok=True)
+            ext = Path(proof.name).suffix.lower()
+            fname = 'payment_' + secrets.token_hex(5) + ext
+            (proof_dir / fname).write_bytes(proof.getbuffer())
+            proof_path = str((proof_dir / fname).relative_to(APP_DIR))
+        try:
             with db() as con:
-                for item,qty,_ in rows:
-                    fresh=con.execute('SELECT stock,is_available FROM menu WHERE id=?',(item['id'],)).fetchone()
-                    if not fresh or not fresh['is_available'] or fresh['stock']<qty:
-                        st.error(f"Stok {item['name']} tidak cukup. Silakan ubah keranjang.")
-                        st.stop()
-                code='KK'+datetime.now().strftime('%y%m%d')+secrets.token_hex(2).upper()
-                method='Cash saat pengambilan' if pay.startswith('Cash') else 'Online - QRIS/Transfer'
-                pay_status='Belum dibayar' if pay.startswith('Cash') else 'Menunggu verifikasi'
-                cur=con.execute(
-                    'INSERT INTO orders(user_id,total,payment_method,payment_status,order_status,created_at,customer_name,order_code,payment_proof,payment_note) VALUES(?,?,?,?,?,?,?,?,?,?)',
-                    (user['id'],total,method,pay_status,'Menunggu konfirmasi',
-                     datetime.now().strftime('%Y-%m-%d %H:%M:%S'),user['name'],code,proof_path,note)
-                )
-                oid=cur.lastrowid
-                for item,qty,subtotal in rows:
-                    con.execute('INSERT INTO order_items(order_id,menu_id,menu_name,price,quantity,subtotal) VALUES(?,?,?,?,?,?)',
-                        (oid,item['id'],item['name'],item['price'],qty,subtotal))
-                    con.execute('UPDATE menu SET stock=stock-? WHERE id=?',(qty,item['id']))
-            st.session_state.cart={}
-            st.session_state.last_order=code
-            st.success(f'Pesanan berhasil dibuat! Nomor pesananmu: {code}')
-            st.session_state.page='Pesanan'
-            st.rerun()
+                con.execute('BEGIN IMMEDIATE')
+                fresh_rows, fresh_total = [], 0
+                for mid, qty in list(st.session_state.cart.items()):
+                    item = con.execute('SELECT * FROM menu WHERE id=?', (mid,)).fetchone()
+                    if not item or not item['is_available'] or int(item['stock']) < int(qty):
+                        raise ValueError(f"Stok {item['name'] if item else 'produk'} berubah/tidak mencukupi. Periksa keranjang.")
+                    sub = int(item['price']) * int(qty); fresh_total += sub
+                    fresh_rows.append((item, int(qty), sub))
+                if not fresh_rows: raise ValueError('Keranjang kosong atau produk tidak tersedia.')
+                code = 'KK' + datetime.now().strftime('%y%m%d') + secrets.token_hex(2).upper()
+                method = 'Cash saat pengambilan' if pay.startswith('Cash') else 'Online - QRIS/Transfer'
+                pay_status = 'Belum dibayar' if pay.startswith('Cash') else 'Menunggu verifikasi'
+                cur = con.execute('''INSERT INTO orders(user_id,total,payment_method,payment_status,order_status,created_at,customer_name,order_code,payment_proof,payment_note)
+                    VALUES(?,?,?,?,?,?,?,?,?,?)''', (user['id'], fresh_total, method, pay_status, 'Menunggu konfirmasi', datetime.now().strftime('%Y-%m-%d %H:%M:%S'), user['name'], code, proof_path, note))
+                oid = cur.lastrowid
+                for item, qty, sub in fresh_rows:
+                    con.execute('INSERT INTO order_items(order_id,menu_id,menu_name,price,quantity,subtotal) VALUES(?,?,?,?,?,?)', (oid,item['id'],item['name'],item['price'],qty,sub))
+                    changed = con.execute('UPDATE menu SET stock=stock-? WHERE id=? AND stock>=?', (qty,item['id'],qty)).rowcount
+                    if not changed: raise ValueError(f"Stok {item['name']} tidak mencukupi.")
+            st.session_state.cart = {}; st.session_state.last_order = code
+            st.session_state.page = 'Pesanan'; st.success(f'Pesanan berhasil dibuat! Nomor pesanan: {code}'); st.rerun()
+        except ValueError as e:
+            st.error(str(e))
 
 
 def page_home():
-    # Banner Hero dan Promo dikelola langsung dari Admin > Tampilan Website.
     with db() as con:
-        heroes = con.execute("SELECT * FROM hero_banners WHERE is_active=1 ORDER BY id DESC").fetchall()
-        promos = con.execute("SELECT * FROM promo_banners WHERE is_active=1 ORDER BY id DESC").fetchall()
-
-    st.markdown("""
-    <style>
-    .kk-hero{position:relative;overflow:hidden;border-radius:25px;margin:12px 0 28px;background:linear-gradient(100deg,#382318 0%,#68442e 55%,#b87542 100%);min-height:310px;display:flex;align-items:center;box-shadow:0 14px 36px rgba(67,43,27,.13)}
-    .kk-hero img{width:100%;height:340px;object-fit:cover;display:block}
-    .kk-hero-copy{padding:38px;color:#fffaf3;max-width:720px}
-    .kk-hero-copy h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,58px);line-height:1.08;color:#fffaf3;margin:8px 0 14px}
-    .kk-hero-copy p{font-size:15px;line-height:1.8;color:#fff0df}
-    .kk-hero-tag{font-size:11px;letter-spacing:3px;font-weight:800;color:#ffd09c}
-    .kk-promo-card{overflow:hidden;border-radius:20px;background:#5a3929;color:#fffaf3;border:1px solid #684631;margin-bottom:16px}
-    .kk-promo-card img{width:100%;height:210px;object-fit:cover;display:block}
-    .kk-promo-copy{padding:22px 25px}.kk-promo-copy h3{color:#fffaf3;font-family:'Playfair Display',serif;margin:5px 0 8px}.kk-promo-copy p{color:#f1dfcf;line-height:1.7}
-    @media(max-width:700px){.kk-hero{min-height:unset}.kk-hero img{height:230px}.kk-hero-copy{padding:23px}.kk-promo-card img{height:175px}}
-    </style>
-    """, unsafe_allow_html=True)
-
-    if heroes:
-        for hero in heroes:
-            img=image_for(hero['image_path'])
-            if img:
-                st.markdown('<div class="kk-hero">',unsafe_allow_html=True)
-                st.image(img,use_container_width=True)
-                st.markdown('</div>',unsafe_allow_html=True)
-                st.markdown(
-                    f'<div class="kk-hero-copy"><div class="kk-hero-tag">KANTIN SEKOLAH • FRESH & DELICIOUS</div>'
-                    f'<h1>{hero["title"]}</h1><p>{hero["subtitle"] or "Pesan makanan favoritmu dengan mudah."}</p></div>',
-                    unsafe_allow_html=True)
+        heroes=con.execute("SELECT * FROM hero_banners WHERE is_active=1 ORDER BY id ASC").fetchall()
+        promos=con.execute("SELECT * FROM promo_banners WHERE is_active=1 ORDER BY id DESC").fetchall()
+        featured=con.execute("SELECT name,description,image,image_path FROM menu WHERE is_available=1 AND stock>0 ORDER BY id DESC LIMIT 4").fetchall()
+    slides=[]
+    # Banner admin diprioritaskan. Jika belum ada, gunakan foto hero dan foto menu yang tersedia.
+    for h in heroes:
+        path=image_for(h['image_path'])
+        if path and Path(path).exists(): slides.append((h['title'],h['subtitle'] or 'Pilih menu favoritmu dan pesan tanpa antre.',path))
+    if len(slides)<2:
+        hero_path=image_for(setting('hero_image'))
+        if hero_path and Path(hero_path).exists() and not any(str(Path(x[2]).resolve())==str(Path(hero_path).resolve()) for x in slides):
+            slides.insert(0,(setting('hero_title','Lapar? Pesan Aja, Nggak Perlu Antre!'),setting('hero_subtitle','Pilih makanan favoritmu dan pesan tanpa antre.'),hero_path))
+        seen={str(Path(x[2]).resolve()) for x in slides}
+        for item in featured:
+            path=image_for(item['image_path'] or item['image'])
+            if path and Path(path).exists() and str(Path(path).resolve()) not in seen:
+                slides.append((f'Yuk coba {item["name"]}!',item['description'] or f"Nikmati {item['name']} dari KantinKu. Pesan sekarang, ambil saat siap.",path))
+                seen.add(str(Path(path).resolve()))
+            if len(slides)>=5: break
+    if slides:
+        n=len(slides)
+        active=int(st.session_state.get('hero_active_index',0))%n
+        def encode_image(path):
+            raw=Path(path).read_bytes(); ext=Path(path).suffix.lower()
+            mime='image/png' if ext=='.png' else ('image/webp' if ext=='.webp' else 'image/jpeg')
+            return 'data:'+mime+';base64,'+base64.b64encode(raw).decode('ascii')
+        cards=[]
+        for i,(title,subtitle,path) in enumerate(slides):
+            try:
+                src=encode_image(path)
+                delay=((i-active)%n)*5
+                cards.append(f'''<div class="kk-slide" style="--slide-delay:{delay}s;background-image:linear-gradient(90deg,rgba(35,23,17,.88) 0%,rgba(35,23,17,.62) 48%,rgba(35,23,17,.08) 100%),url('{src}')"><div class="kk-slide-copy"><span class="kk-kicker">KANTINKU · KANTIN SEKOLAH</span><h1>{html.escape(str(title))}</h1><p>{html.escape(str(subtitle))}</p><span class="kk-slide-cta">PESAN MUDAH · TANPA ANTRE</span></div></div>''')
+            except Exception:
+                continue
+        if cards:
+            n=len(cards)
+            st.markdown(f'''<style>
+            .kk-slider{{position:relative;height:390px;overflow:hidden;border-radius:28px;margin:12px 0 12px;background:#493326;box-shadow:0 18px 48px rgba(55,35,22,.18)}}
+            .kk-slide{{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;align-items:center;opacity:0;animation:kkFade {max(5,n*5)}s infinite both;animation-delay:var(--slide-delay)}}
+            .kk-slide-copy{{padding:clamp(24px,5vw,64px);max-width:760px;color:#fffaf3}}
+            .kk-kicker{{font-size:11px;letter-spacing:3px;font-weight:800;color:#ffd29e}}
+            .kk-slide h1{{font-family:'Playfair Display',serif!important;font-size:clamp(34px,5vw,62px)!important;line-height:1.06!important;color:#fffaf3!important;margin:13px 0!important;text-shadow:0 2px 18px rgba(0,0,0,.22)}}
+            .kk-slide p{{font-size:clamp(14px,1.5vw,18px);line-height:1.7;color:#fff4e8;max-width:560px}}
+            .kk-slide-cta{{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:999px;background:#f0a45e;color:#38251b;font-size:13px;font-weight:800}}
+            @keyframes kkFade{{0%{{opacity:0}} 2%{{opacity:1}} 18%{{opacity:1}} 20%{{opacity:0}} 100%{{opacity:0}}}}
+            @media(max-width:700px){{.kk-slider{{height:340px;border-radius:20px}}.kk-slide{{background-position:62% center}}.kk-slide-copy{{padding:22px}}.kk-slide h1{{font-size:34px!important}}}}
+            @media(prefers-reduced-motion:reduce){{.kk-slide{{animation:none!important;opacity:0}}.kk-slide:first-child{{opacity:1}}}}
+            </style><div class="kk-slider">{"".join(cards)}</div>''',unsafe_allow_html=True)
+            left,center,right=st.columns([1,4,1])
+            with left:
+                if st.button('← Sebelumnya',key='hero_prev',use_container_width=True):
+                    st.session_state.hero_active_index=(active-1)%n; st.rerun()
+            with center:
+                st.markdown(f"<div style='text-align:center;color:#8b6047;font-size:12px;padding-top:12px'>Slide {active+1} dari {n} · Berganti otomatis setiap 5 detik</div>",unsafe_allow_html=True)
+            with right:
+                if st.button('Berikutnya →',key='hero_next',use_container_width=True):
+                    st.session_state.hero_active_index=(active+1)%n; st.rerun()
+            if st.button('🍱 Lihat semua menu',key='hero_to_menu',type='primary'):
+                st.session_state.page='Menu'; st.rerun()
     else:
-        hero=image_for(setting('hero_image'))
-        thumb=image_for(setting('hero_thumb_image'))
-        left,right=st.columns([1.15,0.85],gap='large')
-        with left:
-            if thumb: st.image(thumb,width=145)
-            st.markdown(
-                f'<div class="foodnet-wrap"><div class="foodnet-kicker">KANTIN SEKOLAH • FRESH & DELICIOUS</div>'
-                f'<div class="foodnet-title">{setting("hero_title")}</div>'
-                f'<div class="foodnet-copy">{setting("hero_subtitle")}</div>'
-                f'<div class="foodnet-stats"><div><b>5k+</b>Menu lezat</div><div><b>200+</b>Pesanan mudah</div><div><b>3k+</b>Pelanggan senang</div></div></div>',unsafe_allow_html=True)
-        with right:
-            if hero: st.image(hero,use_container_width=True)
-            else: st.markdown('<div style="height:300px;border-radius:24px;background:#f4e5d2;display:flex;align-items:center;justify-content:center;font-size:76px">🍜 🍱</div>',unsafe_allow_html=True)
-
+        st.markdown(f'''<div class="hero"><div class="eyebrow">KANTIN SEKOLAH · FRESH & DELICIOUS</div><h1>{html.escape(setting('hero_title','Lapar? Tinggal Pesan!'))}</h1><p>{html.escape(setting('hero_subtitle','Pesan makanan favoritmu dengan mudah.'))}</p></div>''',unsafe_allow_html=True)
+        if st.button('🍱 Jelajahi Menu',key='hero_to_menu_fallback',type='primary'):
+            st.session_state.page='Menu'; st.rerun()
     st.markdown('<div class="section-title">Pilihan Favorit KantinKu</div><div class="section-sub">Makanan enak, tinggal pesan tanpa antre.</div>',unsafe_allow_html=True)
     menu_grid(6)
-
     if promos:
         st.markdown('<div class="section-title">Promo KantinKu</div><div class="section-sub">Penawaran spesial yang sedang tersedia.</div>',unsafe_allow_html=True)
-        promo_cols=st.columns(min(2,len(promos)),gap='large')
+        cols=st.columns(min(3,len(promos)),gap='large')
         for i,promo in enumerate(promos):
-            with promo_cols[i % len(promo_cols)]:
-                pimg=image_for(promo['image_path'])
-                st.markdown('<div class="kk-promo-card">',unsafe_allow_html=True)
-                if pimg: st.image(pimg,use_container_width=True)
-                st.markdown(f'<div class="kk-promo-copy"><div class="kk-hero-tag">PROMO KANTINKU</div><h3>{promo["title"]}</h3><p>{promo["description"] or "Nikmati promo spesial dari KantinKu."}</p></div></div>',unsafe_allow_html=True)
+            with cols[i%len(cols)]:
+                with st.container(border=True):
+                    pimg=image_for(promo['image_path'])
+                    if pimg: st.image(pimg,use_container_width=True)
+                    st.markdown(f"**{html.escape(promo['title'])}**")
+                    st.write(promo['description'] or 'Nikmati promo spesial dari KantinKu.')
     else:
         a,b=st.columns([1,1],gap='large')
         with a:
             promo_img=image_for(setting('promo_image'))
             if promo_img: st.image(promo_img,use_container_width=True)
-            st.markdown(f'<div class="promo"><div class="eyebrow" style="color:#ffd1a9">PROMO KANTINKU</div><h2>{setting("promo_title")}</h2><p>{setting("promo_text")}</p></div>',unsafe_allow_html=True)
+            st.markdown(f"<div class='promo'><div class='eyebrow' style='color:#ffd1a9'>PROMO KANTINKU</div><h2>{html.escape(setting('promo_title'))}</h2><p>{html.escape(setting('promo_text'))}</p></div>",unsafe_allow_html=True)
         with b:
             about_img=image_for(setting('about_image'))
             if about_img: st.image(about_img,use_container_width=True)
-            st.markdown(f'<div class="info-card"><h3>{setting("about_title")}</h3><p>{setting("about_text")}</p></div>',unsafe_allow_html=True)
+            st.markdown(f"<div class='info-card'><h3>{html.escape(setting('about_title'))}</h3><p>{html.escape(setting('about_text'))}</p></div>",unsafe_allow_html=True)
 
-    if promos:
-        about_img=image_for(setting('about_image'))
-        st.markdown(f'<div class="info-card"><h3>{setting("about_title")}</h3><p>{setting("about_text")}</p></div>',unsafe_allow_html=True)
-        if about_img: st.image(about_img,width=500)
-
+    # Bagian pengisi bawah beranda: manfaat nyata tanpa testimoni atau klaim palsu.
+    st.markdown('<div class="section-title">Istirahat Lebih Praktis dengan KantinKu</div><div class="section-sub">Semua yang kamu butuhkan untuk pesan makanan dengan nyaman.</div>',unsafe_allow_html=True)
+    benefits=[('🍱','Pesan dari mana saja','Pilih makanan favorit sebelum waktu istirahat dimulai.'),('⏱️','Hemat waktu antre','Pesanan bisa disiapkan lebih awal oleh pengelola kantin.'),('🧾','Pesanan lebih teratur','Lihat ringkasan belanja dan pantau status pesanan dari akunmu.')]
+    bcols=st.columns(3,gap='large')
+    for col,(ico,title,desc) in zip(bcols,benefits):
+        with col:
+            st.markdown(f"<div class='kk-benefit'><div class='icon'>{ico}</div><h3>{title}</h3><p>{desc}</p></div>",unsafe_allow_html=True)
+    st.markdown("<div class='kk-bottom-cta'><div><h2>Sudah lapar? Yuk, pilih menu favoritmu!</h2><p>Pesan lebih awal, lalu ambil saat makanan siap.</p></div></div>",unsafe_allow_html=True)
+    cta1,cta2=st.columns([1,4])
+    with cta1:
+        if st.button('🍽️ Mulai pesan',key='home_bottom_order',type='primary',use_container_width=True):
+            st.session_state.page='Menu'; st.rerun()
+    with cta2:
+        st.caption('KantinKu • Pesan mudah, antre lebih singkat.')
 
 def page_menu():
-    st.markdown('<div class="section-title">Jelajahi Menu</div><div class="section-sub">Pilih menu, cek harga dan stok, lalu tambahkan ke keranjang.</div>',unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Jelajahi Menu</div><div class="section-sub">Cari makanan favorit, pilih kategori, lalu tambahkan ke keranjang.</div>',unsafe_allow_html=True)
     items=get_menu()
     if not items:
-        st.info('Belum ada produk yang ditampilkan. Admin harus mengunggah foto produk terlebih dahulu.')
+        st.info('Belum ada produk tersedia. Admin dapat menambahkan menu melalui dashboard.')
         return
-    cats=['Semua']+sorted(set(i['category'] for i in items))
-    category=st.selectbox('Kategori menu',cats)
-    if category!='Semua': items=[i for i in items if i['category']==category]
-    if not items: st.info('Belum ada menu di kategori ini.'); return
-    cols=st.columns(3, gap='large')
+    c1,c2,c3=st.columns([2.4,1.3,1.3])
+    with c1: query=st.text_input('Cari menu',placeholder='Contoh: nasi goreng, es teh...',key='menu_search')
+    categories=['Semua']+sorted(set(str(i['category'] or 'Lainnya') for i in items))
+    with c2: category=st.selectbox('Kategori',categories,key='menu_category_filter')
+    with c3: sort=st.selectbox('Urutkan',['Terbaru','Harga terendah','Harga tertinggi','Nama A–Z'],key='menu_sort')
+    if category!='Semua': items=[i for i in items if (i['category'] or 'Lainnya')==category]
+    if query.strip():
+        q=query.strip().lower()
+        items=[i for i in items if q in (str(i['name'])+' '+str(i['description'] or '')+' '+str(i['category'] or '')).lower()]
+    if sort=='Harga terendah': items=sorted(items,key=lambda x:int(x['price']))
+    elif sort=='Harga tertinggi': items=sorted(items,key=lambda x:int(x['price']),reverse=True)
+    elif sort=='Nama A–Z': items=sorted(items,key=lambda x:str(x['name']).lower())
+    if not items:
+        st.info('Menu tidak ditemukan. Coba kata kunci atau kategori lain.')
+        return
+    st.caption(f'{len(items)} menu ditemukan')
+    cols=st.columns(3,gap='large')
     for i,item in enumerate(items):
         with cols[i%3]:
             with st.container(border=True):
-                show_menu_image(item['image_path'] or item['image'])
-                st.subheader(item['name']); st.caption(item['description']); st.markdown(f"**{rupiah(item['price'])}** · Stok {item['stock']}")
-                if st.button('＋ Tambah',key=f'menuadd_{item["id"]}',use_container_width=True): add_cart(item['id']); st.toast('Ditambahkan ke keranjang')
+                if not show_menu_image(item['image_path'] or item['image']): st.markdown("<div style='height:170px;border-radius:12px;background:#f2e6d9;display:flex;align-items:center;justify-content:center;font-size:48px'>🍽️</div>",unsafe_allow_html=True)
+                st.subheader(item['name'])
+                st.caption(item['description'] or 'Menu favorit kantin sekolah.')
+                st.markdown(f"**{rupiah(item['price'])}** · Stok {item['stock']}")
+                if st.button('＋ Tambah ke keranjang',key=f'menuadd_{item["id"]}',use_container_width=True,disabled=int(item['stock'])<=0):
+                    add_cart(item['id']); st.toast(f"{item['name']} ditambahkan ke keranjang!")
 
 def page_orders():
     user=st.session_state.user
@@ -614,105 +729,91 @@ def page_howto():
     for col,(n,t,d) in zip(cols,steps):
         with col: st.markdown(f'<div class="info-card"><div class="eyebrow">LANGKAH {n}</div><h3>{t}</h3><p class="small-muted">{d}</p></div>',unsafe_allow_html=True)
 
-
+def _kantinku_chat_reply(question):
+    text=re.sub(r'\s+',' ',(question or '').strip().lower())
+    if not text: return 'Tulis pertanyaanmu dulu, ya. Aku siap bantu.'
+    words=set(re.findall(r'[a-z0-9]+',text))
+    with db() as con:
+        menus=con.execute('SELECT id,name,category,description,price,stock,is_available FROM menu ORDER BY name').fetchall()
+        active_promos=[]
+        for table in ('promo_banners','promos','kantinku_promos'):
+            try:
+                cols=columns(con,table)
+                if {'title','is_active'}.issubset(cols):
+                    rows=con.execute(f'SELECT * FROM {table} WHERE is_active=1').fetchall()
+                    for row in rows:
+                        d=dict(row)
+                        if table=='promos' and d.get('end_date') and str(d['end_date']) < datetime.now().strftime('%Y-%m-%d'): continue
+                        active_promos.append(d)
+            except sqlite3.Error: pass
+    available=[m for m in menus if int(m['is_available'] or 0)==1 and int(m['stock'] or 0)>0]
+    matched=None
+    for m in menus:
+        name=str(m['name']).lower().strip()
+        name_words=set(re.findall(r'[a-z0-9]+',name))
+        if name and (name in text or (len(name_words)>=2 and name_words.issubset(words))):
+            matched=m; break
+    greetings={'halo','hai','hello','hi','assalamualaikum','pagi','siang','sore','malam'}
+    if words & greetings and len(words)<=3:
+        return 'Halo! 👋 Aku asisten KantinKu. Kamu bisa tanya menu, harga, stok, promo, cara pesan, pembayaran, atau status pesanan.'
+    if matched:
+        if any(w in words for w in ('stok','tersedia','habis','ready','ada')):
+            if matched['is_available'] and matched['stock']>0: return f"{matched['name']} tersedia. Stok saat ini {matched['stock']} porsi."
+            return f"Maaf, {matched['name']} sedang tidak tersedia saat ini."
+        if any(w in words for w in ('harga','berapa','price','biaya')):
+            return f"Harga {matched['name']} adalah {rupiah(matched['price'])}. {'Menu tersedia.' if matched['is_available'] and matched['stock']>0 else 'Menu sedang tidak tersedia.'}"
+        return f"{matched['name']} ({matched['category']}) — {rupiah(matched['price'])}. {'Stok tersedia '+str(matched['stock'])+'.' if matched['is_available'] and matched['stock']>0 else 'Saat ini tidak tersedia.'} {matched['description'] or ''}".strip()
+    if any(w in words for w in ('menu','makanan','minuman','jajanan','produk')) and any(w in words for w in ('apa','daftar','ada','tersedia','lihat','list','semua','rekomendasi')):
+        if not available: return 'Saat ini belum ada menu yang tersedia. Silakan cek kembali nanti.'
+        return 'Menu yang tersedia saat ini:\n'+'\n'.join(f"• {m['name']} — {rupiah(m['price'])} (stok {m['stock']})" for m in available)
+    if any(w in words for w in ('harga','berapa','price','biaya')):
+        if available: return 'Harga menu yang tersedia:\n'+'\n'.join(f"• {m['name']}: {rupiah(m['price'])}" for m in available)
+        return 'Belum ada menu yang tersedia untuk ditampilkan.'
+    if any(w in words for w in ('stok','tersedia','habis','ready')):
+        if available: return 'Ketersediaan menu saat ini:\n'+'\n'.join(f"• {m['name']}: {m['stock']} stok" for m in available)
+        return 'Saat ini tidak ada menu yang tersedia.'
+    if any(w in words for w in ('promo','diskon','voucher','potongan')):
+        if active_promos: return 'Promo aktif KantinKu:\n'+'\n'.join('• '+str(x.get('title','Promo'))+' — '+str(x.get('description') or 'Lihat detail promo di halaman utama.') for x in active_promos)
+        return 'Saat ini belum ada promo aktif yang tercatat. Cek kembali halaman utama karena promo dapat diperbarui admin.'
+    if any(w in words for w in ('pesan','order','beli','checkout','keranjang','memesan','pemesanan')) and any(w in words for w in ('cara','bagaimana','gimana','langkah','mulai','order','pesan')):
+        return 'Cara pesan di KantinKu:\n1. Buka Menu dan pilih makanan.\n2. Tekan Tambah ke Keranjang.\n3. Buka Keranjang, atur jumlah, lalu masuk/daftar.\n4. Pilih pembayaran dan tekan Buat Pesanan Sekarang.\n5. Pantau status di halaman Pesanan.'
+    if any(w in words for w in ('bayar','pembayaran','qris','transfer','cash','tunai')):
+        return 'Metode pembayaran yang tersedia di checkout adalah Cash saat mengambil pesanan atau Online melalui QRIS/transfer. Untuk pembayaran online, ikuti instruksi kantin dan unggah bukti pembayaran.'
+    if any(w in words for w in ('status','riwayat','pesanan','orderan')):
+        user=st.session_state.get('user')
+        if not user: return 'Untuk melihat status pesanan, masuk ke akun pelanggan terlebih dahulu, lalu buka halaman Pesanan.'
+        with db() as con:
+            rows=con.execute('SELECT order_code,order_status,payment_status,total,created_at FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 5',(user['id'],)).fetchall()
+        if not rows: return 'Aku belum menemukan pesanan pada akunmu. Setelah checkout berhasil, pesanan akan muncul di halaman Pesanan.'
+        return 'Pesanan terakhirmu:\n'+'\n'.join(f"• {r['order_code'] or 'Pesanan'} — {r['order_status']} | {r['payment_status']} | {rupiah(r['total'])}" for r in rows)
+    if any(w in words for w in ('daftar','registrasi','akun','login','masuk','password','sandi')):
+        return 'Untuk membuat akun, tekan Masuk di navigasi lalu pilih tab Pelanggan dan isi formulir Buat akun pelanggan. Jika sudah punya akun, gunakan formulir Login Pelanggan.'
+    if any(w in words for w in ('jam','buka','tutup','lokasi','alamat','kontak','hubungi','kantin')):
+        return str(setting('contact_text','Kantin sekolah'))+' Untuk bantuan lebih lanjut, silakan hubungi pengelola kantin.'
+    if any(w in words for w in ('terima','kasih','makasih','thanks')): return 'Sama-sama! 😊 Selamat menikmati pesanan dari KantinKu.'
+    return 'Maaf, aku belum yakin dengan maksud pertanyaan itu. Aku bisa bantu soal daftar menu, harga, stok, promo, cara memesan, pembayaran, akun, dan status pesanan. Coba tanyakan dengan lebih spesifik, ya.'
 
 def chatbot():
-    with st.expander('🤖 Chatbot AI KantinKu', expanded=False):
-        st.caption('Asisten virtual KantinKu — tanyakan menu, harga, stok, promo, atau cara pesan.')
-
-        q = st.text_input(
-            'Tulis pertanyaanmu',
-            key='bot_question',
-            placeholder='Contoh: berapa harga nasi goreng?'
-        )
-
-        if st.button('Kirim pertanyaan', key='bot_send'):
-            text = q.lower().strip()
-
-            if not text:
-                st.warning('Tulis pertanyaan terlebih dahulu.')
-                return
-
-            tokens = set(re.findall(r'[a-z0-9]+', text))
-
-            with db() as con:
-                menus = con.execute(
-                    "SELECT name,category,description,price,stock,is_available FROM menu"
-                ).fetchall()
-
-            matched = [
-                m for m in menus
-                if any(word in text for word in m['name'].lower().split())
-            ]
-
-            if matched:
-                m = max(
-                    matched,
-                    key=lambda x: len(
-                        tokens & set(re.findall(r'[a-z0-9]+', x['name'].lower()))
-                    )
-                )
-
-                if any(x in text for x in ['harga', 'berapa', 'price']):
-                    st.success(f"Harga {m['name']} adalah {rupiah(m['price'])}.")
-                elif any(x in text for x in ['stok', 'tersedia', 'ada', 'habis']):
-                    st.info(
-                        f"{m['name']}: " +
-                        (f"tersedia {m['stock']} porsi."
-                         if m['is_available'] and m['stock'] > 0
-                         else "sedang tidak tersedia.")
-                    )
-                else:
-                    st.info(
-                        f"{m['name']} — {rupiah(m['price'])}. "
-                        f"Kategori: {m['category']}. "
-                        f"{m['description']} "
-                        + (f"Stok: {m['stock']}."
-                           if m['is_available'] and m['stock'] > 0
-                           else "Menu sedang tidak tersedia.")
-                    )
-                return
-
-            dataset_path = APP_DIR / 'chatbot_dataset.json'
-            faq = (
-                json.loads(dataset_path.read_text(encoding='utf-8'))
-                if dataset_path.exists() else []
-            )
-
-            best = None
-            best_score = 0
-
-            for item in faq:
-                variants = [item.get('question', '')] + item.get('variants', [])
-                for variant in variants:
-                    words = set(re.findall(r'[a-z0-9]+', variant.lower()))
-                    if not words:
-                        continue
-                    score = len(tokens & words) / len(tokens | words)
-                    if score > best_score:
-                        best_score = score
-                        best = item
-
-            if best and best_score >= 0.18:
-                st.success(best.get('answer', 'Silakan hubungi admin kantin.'))
-            elif any(x in text for x in ['halo', 'hai', 'hello', 'assalamualaikum']):
-                st.info('Halo! 👋 Aku asisten KantinKu. Ada yang ingin kamu tanyakan?')
-            elif any(x in text for x in ['menu', 'makanan', 'minuman', 'harga']):
-                tersedia = [
-                    m for m in menus
-                    if m['is_available'] and m['stock'] > 0
-                ]
-                if tersedia:
-                    st.info('Menu tersedia: ' + ', '.join(
-                        f"{m['name']} ({rupiah(m['price'])})" for m in tersedia
-                    ))
-                else:
-                    st.info('Saat ini belum ada menu yang tersedia.')
+    if 'kantinku_chat_history' not in st.session_state:
+        st.session_state.kantinku_chat_history=[('assistant',setting('chatbot_greeting','Halo! Aku asisten KantinKu. Ada yang ingin kamu tanyakan?'))]
+    with st.popover('CHAT DENGAN KANTI',help='Asisten robot menu dan pemesanan KantinKu'):
+        st.markdown('''<div class="kk-bot-head"><div class="kk-bot-avatar">🤖</div><div><div style="font-size:10px;letter-spacing:1.5px;color:#ffd4a8;font-weight:800">KANTINKU AI ASSISTANT</div><div class="kk-bot-title">Halo, aku Kanti!</div><div class="kk-bot-sub">Asisten KantinKu · Siap bantu kamu pesan makanan</div></div></div><div style="font-size:13px;color:#624a3a;margin:4px 2px 12px">Tanya menu, harga, stok, promo, cara pesan, pembayaran, atau status pesanan.</div>''',unsafe_allow_html=True)
+        st.caption('Contoh: “Es teh masih ada?”, “Berapa harga nasi goreng?”, atau “Bagaimana cara pesan?”')
+        for role,message in st.session_state.kantinku_chat_history[-12:]:
+            with st.chat_message(role): st.markdown(message)
+        with st.form('kantinku_chat_form',clear_on_submit=True):
+            question=st.text_input('Pesan',placeholder='Contoh: harga nasi goreng berapa?',label_visibility='collapsed')
+            send=st.form_submit_button('Kirim',use_container_width=True)
+        if send:
+            if not question.strip(): st.warning('Tulis pertanyaan dulu, ya.')
             else:
-                st.info(
-                    'Maaf, aku belum memahami pertanyaan itu. '
-                    'Coba tanyakan menu, harga, stok, promo, pembayaran, atau cara pesan.'
-                )
+                st.session_state.kantinku_chat_history.append(('user',question.strip()))
+                answer=_kantinku_chat_reply(question)
+                st.session_state.kantinku_chat_history.append(('assistant',answer))
+                st.rerun()
+        if st.button('Hapus percakapan',key='clear_kantinku_chat'):
+            st.session_state.kantinku_chat_history=[('assistant','Percakapan direset. Ada yang bisa aku bantu?')]
+            st.rerun()
 
 # ===================== ADMIN =====================
 def admin_page():
