@@ -1,0 +1,203 @@
+[
+    {
+        "question": "apa itu kantinku",
+        "variants": [
+            "tentang kantinku",
+            "kantinku itu apa"
+        ],
+        "answer": "KantinKu adalah website pemesanan makanan dan minuman kantin secara praktis."
+    },
+    {
+        "question": "bagaimana cara melihat menu",
+        "variants": [
+            "lihat daftar makanan",
+            "menu apa saja"
+        ],
+        "answer": "Buka halaman Menu untuk melihat makanan dan minuman yang tersedia."
+    },
+    {
+        "question": "bagaimana cara memesan",
+        "variants": [
+            "cara order",
+            "cara beli makanan"
+        ],
+        "answer": "Pilih menu yang kamu inginkan, masukkan ke keranjang, lalu ikuti proses pemesanan."
+    },
+    {
+        "question": "bagaimana cara menambah pesanan",
+        "variants": [
+            "tambah makanan",
+            "masukkan ke keranjang"
+        ],
+        "answer": "Pilih produk lalu tekan tombol tambah atau masukkan ke keranjang."
+    },
+    {
+        "question": "bagaimana cara melihat harga",
+        "variants": [
+            "cek harga makanan",
+            "berapa harga menu"
+        ],
+        "answer": "Harga setiap makanan dan minuman dapat dilihat pada halaman Menu."
+    },
+    {
+        "question": "bagaimana cara melihat stok",
+        "variants": [
+            "stok makanan",
+            "apakah menu tersedia"
+        ],
+        "answer": "Ketersediaan menu dapat dilihat pada informasi produk di halaman Menu."
+    },
+    {
+        "question": "bagaimana jika menu habis",
+        "variants": [
+            "makanan tidak tersedia",
+            "stok kosong"
+        ],
+        "answer": "Silakan pilih menu lain yang masih tersedia."
+    },
+    {
+        "question": "apakah bisa membatalkan pesanan",
+        "variants": [
+            "cancel order",
+            "batalkan pembelian"
+        ],
+        "answer": "Silakan hubungi admin untuk menanyakan pembatalan pesanan."
+    },
+    {
+        "question": "bagaimana cara melihat pesanan",
+        "variants": [
+            "cek order",
+            "riwayat pesanan"
+        ],
+        "answer": "Buka halaman Pesanan untuk melihat informasi pesananmu."
+    },
+    {
+        "question": "bagaimana cara mengetahui status pesanan",
+        "variants": [
+            "pesanan saya sudah sampai mana",
+            "cek status order"
+        ],
+        "answer": "Periksa halaman Pesanan untuk melihat status terbaru."
+    },
+    {
+        "question": "apa saja metode pembayaran",
+        "variants": [
+            "cara bayar",
+            "pembayaran apa"
+        ],
+        "answer": "Silakan periksa pilihan pembayaran yang tersedia saat melakukan pemesanan."
+    },
+    {
+        "question": "apakah ada promo",
+        "variants": [
+            "promo hari ini",
+            "diskon makanan"
+        ],
+        "answer": "Cek bagian Promo di halaman utama KantinKu untuk melihat penawaran terbaru."
+    },
+    {
+        "question": "bagaimana cara menggunakan promo",
+        "variants": [
+            "pakai diskon",
+            "gunakan voucher"
+        ],
+        "answer": "Ikuti petunjuk promo yang sedang berlaku pada website KantinKu."
+    },
+    {
+        "question": "bagaimana cara mendaftar akun",
+        "variants": [
+            "buat akun",
+            "registrasi"
+        ],
+        "answer": "Gunakan fitur akun yang tersedia pada website untuk melakukan pendaftaran."
+    },
+    {
+        "question": "bagaimana cara login",
+        "variants": [
+            "masuk akun",
+            "sign in"
+        ],
+        "answer": "Masukkan informasi akun pada halaman login."
+    },
+    {
+        "question": "bagaimana jika lupa password",
+        "variants": [
+            "password lupa",
+            "tidak bisa masuk akun"
+        ],
+        "answer": "Silakan hubungi admin untuk mendapatkan bantuan terkait akun."
+    },
+    {
+        "question": "siapa yang mengelola kantinku",
+        "variants": [
+            "admin kantin",
+            "pengelola website"
+        ],
+        "answer": "Website KantinKu dikelola oleh admin yang bertugas mengatur menu, pesanan, dan informasi website."
+    },
+    {
+        "question": "bagaimana cara memberi saran",
+        "variants": [
+            "kirim masukan",
+            "feedback"
+        ],
+        "answer": "Gunakan fitur saran atau masukan yang tersedia pada website."
+    },
+    {
+        "question": "apakah menu bisa berubah",
+        "variants": [
+            "daftar menu berubah",
+            "menu baru"
+        ],
+        "answer": "Menu dapat diperbarui oleh admin sesuai ketersediaan dan kebutuhan kantin."
+    },
+    {
+        "question": "bagaimana menghubungi admin",
+        "variants": [
+            "kontak admin",
+            "hubungi pengelola"
+        ],
+        "answer": "Gunakan informasi kontak yang tersedia pada website KantinKu."
+    },
+    {
+        "question": "halo",
+        "variants": [
+            "hai",
+            "hello",
+            "assalamualaikum"
+        ],
+        "answer": "Halo! 👋 Selamat datang di KantinKu. Ada yang bisa aku bantu? "
+    },
+    {
+        "question": "terima kasih",
+        "variants": [
+            "makasih",
+            "thanks"
+        ],
+        "answer": "Sama-sama! Senang bisa membantu kamu. 😊"
+    },
+    {
+        "question": "selamat pagi",
+        "variants": [
+            "pagi",
+            "good morning"
+        ],
+        "answer": "Selamat pagi! Semoga harimu menyenangkan. 🌞"
+    },
+    {
+        "question": "apa fungsi chatbot",
+        "variants": [
+            "kegunaan bot",
+            "fungsi asisten virtual"
+        ],
+        "answer": "Chatbot membantu pengguna mendapatkan informasi tentang menu, harga, stok, promo, dan cara pemesanan."
+    },
+    {
+        "question": "bagaimana jika pesanan bermasalah",
+        "variants": [
+            "order error",
+            "pesanan tidak sesuai"
+        ],
+        "answer": "Silakan hubungi admin KantinKu agar masalah pesanan dapat dibantu."
+    }
+]
